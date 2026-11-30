@@ -1,8 +1,9 @@
 package siga;
 
 /**
- * Demonstra os dois deslizes acontecendo. Execute e observe a saída:
- * é dela que partem as etapas da ficha de atividade prática.
+ * Ponto de entrada do módulo de padrões comportamentais do SIGA.
+ * Demonstra a convergência de descontos via Strategy e a resiliência
+ * das reações pós-matrícula via Observer.
  */
 public class Main {
 
@@ -24,18 +25,16 @@ public class Main {
         System.out.printf("   %-14s matricula: R$ %.2f%n", egresso.getNome(), matEgresso.calcularValor(valorBase));
         gerador.emitir(matEgresso, valorBase);
 
-
         System.out.println("\n2) Padrao Observer (Reacoes blindadas e quinta reacao adicionada)");
         PublicadorMatricula publicador = new PublicadorMatricula();
         publicador.registrar(new NotificadorEmail());
         publicador.registrar(new PainelVagas());
-        publicador.registrar(new AvisoCoordenacao()); // Esta vai falhar
+        publicador.registrar(new AvisoCoordenacao());
         publicador.registrar(new RegistroAuditoria());
-        publicador.registrar(new EstatisticasOcupacao()); // A 5ª reação
+        publicador.registrar(new EstatisticasOcupacao());
 
         FachadaMatricula fachada = new FachadaMatricula(publicador);
 
-        // Mesmo com a falha do AvisoCoordenacao, a auditoria e a estatística são executadas
         fachada.matricular(egresso, "DSM-2B", new DescontoEgresso());
     }
 }

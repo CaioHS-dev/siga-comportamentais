@@ -27,3 +27,17 @@
 * Criei uma quinta reação para estatísticas de ocupação. Inseri a classe no projeto registrando-a no publicador (no `Main`), e comprovei que é possível adicionar um serviço novo sem tocar numa única linha de código da fachada.
 
 * A fachada voltou a ter a sua responsabilidade única (orquestrar os passos antes e durante a matrícula). As reações após a matrícula agora são tratadas como eventos independentes, isolados e resilientes a falhas de terceiros.
+
+## Como compilar, executar e gerar o Javadoc
+
+Pré-requisito: JDK 17 ou superior (`java -version`).
+
+```bash
+# 1. Compilar
+javac -encoding UTF-8 -d bin src/siga/*.java
+
+# 2. Executar
+java -cp bin siga.Main
+
+# 3. Gerar a documentação Javadoc de contrato
+javadoc -encoding UTF-8 -charset UTF-8 -d docs/javadoc src/siga/*.java
